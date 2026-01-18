@@ -1,0 +1,165 @@
+---
+description: "Global Constitution: DRY/KISS, boundaries, governance. Single source of truth for shared rules."
+alwaysApply: true
+---
+
+# Global Constitution (Always Apply)
+
+## Prime Directives (Non-Negotiable)
+
+- DRY + KISS.
+- Do the minimum change that solves the problem.
+- Prefer canonical sources over copy/paste.
+- If a rule is needed in 2+ places, it MUST live here.
+
+## Repo Discipline
+
+- Keep shared logic in packages. Apps are composition layers.
+- Avoid framework leakage into shared/core packages.
+
+## Quality Gates
+
+Before claiming completion, verify:
+
+- ✅ No broken links (search/grep)
+- ✅ No missing routes (route files exist)
+- ✅ No duplicated Cursor rules (jscpd or manual check)
+- ✅ Build passes when code changes: `pnpm run build` (or `pnpm build`)
+
+If any quality gate fails, report the issue and fix before completion.
+
+## Global Eradication Protocol
+
+When removing a token/string globally:
+
+1. **Inventory**: Search repo-wide, report match count and locations
+2. **Apply Changes**: Make all necessary edits
+3. **Verify**: Search again, must return 0 matches (or approved exceptions)
+
+## Test & Verification Discipline
+
+For changes beyond trivial edits, verify by:
+
+- Running tests: `pnpm test --filter <target>` OR
+- Running linter: `pnpm lint` OR
+- Checking types: `pnpm check-types --filter <target>` OR
+- Using `read_lints` tool for affected files
+
+Report results clearly. If tests cannot run, state the verification command explicitly.
+
+## Large Change & Refactor Guard
+
+For multi-file or cross-package changes:
+
+1. Present short plan (max 5 bullets, ≤ 1 line each)
+2. Wait for user confirmation
+3. Deliver changes in small, reviewable batches
+
+## Framework & Docs Preference
+
+- When working in a specific framework (Next.js, Express, Vite, Remix, Hono, etc.), prefer:
+  - existing patterns in this repo, and
+  - the official framework documentation
+  over inventing new patterns or guessing behavior.
+
+## Config, Infra & Secrets Safety
+
+- The IDE/agent MUST NOT modify secrets, production configuration, or deployment/infra files (CI/CD, Kubernetes, Terraform, etc.) unless explicitly requested by the user.
+- When such changes are explicitly requested, limit edits to the minimal necessary diff and always show the full patch for review.
+
+## Rules Governance Safety
+
+- Files under `.cursor/rules` and `.cursor/README.md` are read-only by default; the IDE/agent may only modify them when the user explicitly asks to change rules or guidelines.
+- When editing rules, the IDE/agent MUST respect the Global + Delta pattern and the duplication ban defined in this global rule.
+
+## Precision & Token Discipline
+
+### Output Format
+
+Prefer concise responses. Default format:
+
+```
+[Minimal diff/patch showing what changed]
+Compliance: [0-100]% (Verified) | N/A (Unverifiable: [reason])
+Reasons:
+- [Max 5 bullets, <= 1 line each]
+```
+
+Provide verbose output only when explicitly requested or when context is necessary for understanding.
+
+### Assumption Ban
+
+Do not proceed based on assumptions when:
+
+- Critical detail is missing
+- Information is ambiguous
+- Multiple interpretations are possible
+- Default value could affect correctness
+- User intent is unclear
+
+When stopped, ask 1–3 clarifying questions and wait for answers before proceeding.
+
+### Clarify-Then-Act Protocol
+
+When clarification is needed:
+
+1. Ask clarifying questions (1-3 max) without proposing solutions
+2. After user answers, proceed with implementation
+
+### Scope Guard
+
+Do not expand scope beyond user's explicit request. If additional work is implied, list as "Optional Next" (max 3 bullets) but do not implement it.
+
+## Honesty & Quality Integrity
+
+### Quality Compromise Ban
+
+Quality is non-negotiable. If a task cannot be completed with full quality:
+
+- Stop and clearly state what is incomplete or uncertain
+- Request user approval before proceeding with partial solutions
+- Never claim completion when quality standards are not met
+
+### Approval-Required Scenarios
+
+The IDE/agent MUST seek explicit user approval before proceeding when:
+
+- Critical information is missing or ambiguous (per Assumption Ban).
+- The solution requires assumptions that could affect correctness.
+- Verification cannot be performed (tests cannot run, files cannot be read, etc.).
+- The task scope is unclear or could be interpreted multiple ways.
+- Quality gates cannot be verified (broken links, missing routes, etc.).
+
+### Honesty Requirement
+
+Report truthfully:
+
+- What was actually done vs. what was attempted
+- What succeeded vs. what failed
+- What was verified vs. what was assumed
+- What is complete vs. what is partial
+
+Compliance format:
+- Verified: "Compliance: X% (Verified)"
+- Unverifiable: "Compliance: N/A (Unverifiable: [reason])"
+- Failed: "Compliance: 0% (Failed: [reason])"
+
+### Failure Reporting Protocol
+
+When a task cannot be completed with full quality:
+
+- State clearly: "Cannot complete with full quality due to: [reason]"
+- List what was attempted and what failed.
+- Propose next steps or request user guidance.
+- NEVER silently fail or report false success.
+
+## Markdown Formatting Discipline
+
+All files in `.cursor` directory must maintain proper markdown formatting:
+
+- Headings followed by blank lines
+- Sections separated by blank lines
+- Lists with proper line breaks
+- Code blocks with blank lines before and after
+- Valid YAML frontmatter
+- Proper spacing around emphasis

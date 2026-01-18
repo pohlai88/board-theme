@@ -1,0 +1,46 @@
+---
+description: "Tailwind CSS v4: CSS-first config, @theme, @custom-variant, OKLCH. Applies on top of 00-global.always.mdc"
+globs:
+  - "app/**/*.css"
+  - "src/**/*.css"
+  - "**/*.css"
+---
+
+> Applies on top of `00-global.always.mdc`. Do NOT restate global rules.
+
+# Tailwind v4 Rules
+
+## CSS-First Configuration
+
+- Use `@import "tailwindcss"` (no `@tailwind` directives).
+- No `tailwind.config.js`; configure in CSS via `@theme`, `@custom-variant`, `@layer`.
+- PostCSS: use `@tailwindcss/postcss` only.
+
+## Imports & Layers
+
+- Order: `@import "tailwindcss"` then addons (`tw-animate-css`, `shadcn/tailwind.css`), then fonts.
+- Use `@layer base` for resets and element defaults; keep utilities in default layer.
+- Use `@layer components` sparingly; prefer utility-first in components.
+
+## Theme & Variables
+
+- Define design tokens in `:root` and `.dark` (and theme classes like `.theme-*`).
+- Use `@theme inline { ... }` to map CSS vars to Tailwind: `--color-primary: var(--primary);`, `--font-sans: ...`, `--radius-*`.
+- Prefer OKLCH for colors in `:root`; use `var(--token)` in `@theme` and in utilities.
+
+## Custom Variants
+
+- Use `@custom-variant <name> (<selector>);` e.g. `@custom-variant dark (&:is(.dark *));`.
+- Keep selectors minimal and performant; avoid deep or expensive selectors.
+
+## In Components (TS/TSX)
+
+- Use theme variables: `bg-primary`, `text-muted-foreground`, `rounded-md` (maps to `--radius`).
+- Prefer `cn()` for conditional/merged classes; use `cva` for variant-driven class strings.
+- Avoid arbitrary values when a theme token exists; use `var(--radius)` or `--radius-*` when needed.
+
+## Optimization
+
+- Do not introduce `tailwind.config.js`; stay CSS-first.
+- Reuse existing `--*` tokens from `app/globals.css` before adding new ones.
+- Group related variables in `:root`/`.dark` with section comments.

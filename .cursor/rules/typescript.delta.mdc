@@ -1,0 +1,37 @@
+---
+description: "TypeScript: strict types, React props, no any. Applies on top of 00-global.always.mdc"
+globs:
+  - "**/*.{ts,tsx}"
+---
+
+> Applies on top of `00-global.always.mdc`. Do NOT restate global rules.
+
+# TypeScript Rules
+
+## Strictness
+
+- No `any`; use `unknown` and narrow, or proper types.
+- Prefer `interface` for object shapes; `type` for unions, maps, and React props.
+- Enable strict mode; avoid `@ts-ignore`; use `@ts-expect-error` with a short comment when unavoidable.
+
+## React Components
+
+- Props: `React.ComponentProps<"element">` when extending HTML; `VariantProps<typeof cva>` for cva variants.
+- Compose: `&` for intersection (e.g. `ComponentProps<"button"> & VariantProps<typeof buttonVariants> & { asChild?: boolean }`).
+- Children: type explicitly if needed; otherwise `React.ReactNode` is fine.
+- Event handlers: use `React.MouseEvent<HTMLButtonElement>` etc. when you need the event; otherwise omit.
+
+## Next.js
+
+- `params` and `searchParams` in `page.tsx`/`layout.tsx`: type as `Promise<{ id?: string; ... }>` (Next.js 16+).
+- `generateMetadata`: return `Promise<Metadata>`; `generateStaticParams`: return `Promise<{ id: string }[]>`.
+
+## Exports & Utils
+
+- Prefer explicit return types on exported functions; infer for simple one-liners.
+- Utils in `lib/`: keep signatures explicit; use generics where it improves inference (e.g. `cn(...inputs: ClassValue[])`).
+
+## CVA & Variants
+
+- Define `cva("base", { variants: {...}, defaultVariants: {...} )`; export both the `cva` result and `VariantProps<typeof cva>` for consumers.
+- Component props: spread `VariantProps<typeof variants>` and pass to `cva({ variant, size, className })`.

@@ -1,0 +1,47 @@
+---
+description: "Components & UI: shadcn, cva, Tailwind v4, a11y. Applies on top of 00-global.always.mdc"
+globs:
+  - "components/**/*.{ts,tsx,js,jsx}"
+  - "src/components/**/*.{ts,tsx,js,jsx}"
+---
+
+> Applies on top of `00-global.always.mdc`. Do NOT restate global rules.
+
+# Component & UI Rules
+
+## Structure
+
+- Functional components with TypeScript; named exports for UI, default only when it is the main export (e.g. a page-specific wrapper).
+- Co-locate: component, styles (if any), and tests when present.
+- Use `cn()` from `@/lib/utils` for merging class names.
+
+## shadcn / cva
+
+- Base styles + variants: `cva("base classes", { variants: { variant: {...}, size: {...} }, defaultVariants: {...} )`.
+- Props: `React.ComponentProps<"element"> & VariantProps<typeof cva> & { asChild?: boolean }`; pass `className` into `cva(..., { variant, size, className })` then `cn(...)` onto the element.
+- Use `Slot` from `radix-ui` when `asChild` is needed; set `data-slot`, `data-variant`, `data-size` for styling and debugging.
+- Extend via composition (wrap, slot) or new variants; avoid editing shadcn source.
+
+## Styling (Tailwind v4)
+
+- Prefer utilities; use theme tokens: `bg-primary`, `text-muted-foreground`, `border-border`, `--radius`, `--radius-md`, etc.
+- Use CSS variables for theming; avoid hardcoded colors when a `--*` exists in `app/globals.css`.
+- Order: layout, spacing, typography, colors, borders, effects; use `cn()` for conditionals and `cva` for variant-driven strings.
+- Animations: use `tw-animate-css` classes where applicable; prefer `transition-*` and `animate-*` from the design system.
+
+## Props & Types
+
+- Explicit props: interfaces or inline `&`; `React.ComponentProps<"button">` when extending HTML.
+- Optional: `?`; defaults via default params or `defaultVariants` in cva.
+- Forward refs when the component is a pass-through (e.g. `forwardRef` or `Slot`).
+
+## Accessibility
+
+- Semantic HTML; `aria-label` for icon-only buttons; `aria-invalid`, `aria-expanded` where appropriate.
+- Keyboard: focusable, focus-visible styles (`focus-visible:ring-*`, `focus-visible:border-*`); logical tab order.
+- Headings: one `h1` per route; hierarchy `h2` → `h3`; don’t rely on visual size alone.
+
+## Composition
+
+- Prefer composition and `children` over large prop APIs; use context only when prop drilling is excessive.
+- Split large components into smaller, focused ones; keep `cva` in the same file as the component or in a dedicated `variants` module when reused.

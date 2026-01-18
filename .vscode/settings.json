@@ -1,0 +1,27 @@
+{
+  // Silence Tailwind CSS v4 warnings
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+  "less.lint.unknownAtRules": "ignore",
+  
+  // Tailwind CSS IntelliSense
+  "tailwindCSS.experimental.classRegex": [
+    ["cva\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
+    ["cn\\(([^)]*)\\)", "(?:'|\"|`)([^\"'`]*)(?:'|\"|`)"]
+  ],
+  
+  // File associations for Tailwind v4
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  
+  // Editor settings
+  "editor.quickSuggestions": {
+    "strings": true
+  },
+  
+  // Disable CSS validation for Tailwind-specific syntax
+  "css.validate": false,
+  "scss.validate": false,
+  "less.validate": false
+}

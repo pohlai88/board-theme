@@ -1,0 +1,52 @@
+---
+description: "Next.js App Router: routes, RSC, async params (Next 16). Applies on top of 00-global.always.mdc"
+globs:
+  - "app/**/*.{ts,tsx,js,jsx}"
+  - "src/app/**/*.{ts,tsx,js,jsx}"
+  - "middleware.ts"
+  - "middleware.js"
+---
+
+> Applies on top of `00-global.always.mdc`. Do NOT restate global rules.
+
+# Next.js App Router Rules
+
+## Route & Files
+
+- Segments: `page.tsx` (route), `layout.tsx` (segment + children), `loading.tsx` (Suspense), `error.tsx` (boundary), `not-found.tsx` (404).
+- Dynamic: `[id]`, `[...slug]`; use `generateStaticParams` for static dynamic routes.
+- Route handlers: `route.ts` with `GET`, `POST`, etc.; return `Response` or `NextResponse`.
+- Trigger 404: `import { notFound } from "next/navigation"; notFound();`.
+
+## Server vs Client
+
+- Default: Server Components (no `"use client"`).
+- Use `"use client"` only for: event handlers, React hooks, browser APIs, or client-only libs.
+- Keep client boundaries small; push data fetching and static content to the server.
+
+## Data & Types (Next.js 16+)
+
+- `params` and `searchParams` are async: `params: Promise<{ id: string }>`, `searchParams: Promise<{ q?: string }>`.
+- In `page`/`layout`: `const { id } = await params;` / `const { q } = await searchParams;`.
+- `generateMetadata`: `params: Promise<{...}>`; `generateStaticParams`: `Promise<{ id: string }[]>`.
+
+## Data Fetching & Caching
+
+- Prefer `fetch` in Server Components with `revalidate`, `cache`, or `noStore` as needed.
+- Use `generateStaticParams` for static dynamic routes; `generateMetadata` for dynamic metadata.
+- For DB or non-fetch sources: use `cache()` or `unstable_cache` when appropriate; avoid caching by default for highly dynamic data.
+
+## Performance
+
+- `next/image` for images; `next/link` for navigation.
+- Lazy-load client components: `next/dynamic` with `ssr: false` only when necessary.
+- Use `loading.tsx` and Suspense for streaming; `error.tsx` with a `reset()`-able UI for recovery.
+
+## Error & Not-Found
+
+- `error.tsx`: must be a client component (often with minimal client logic); provide a reset action calling `reset()` from props.
+- `not-found.tsx`: default export; use when `notFound()` is called or the segment does not match.
+
+## Middleware
+
+- Use `middleware.ts` at project root for auth redirects, rewrites, or headers; keep it light and sync where possible.
